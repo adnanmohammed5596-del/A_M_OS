@@ -26,11 +26,13 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          accept-android-sdk-licenses: false
+          packages: ''
 
-      - name: Accept Android SDK Licenses
+      - name: Accept SDK Licenses
         run: |
-          mkdir -p "$ANDROID_HOME/licenses"
-          yes | sdkmanager --licenses || true
+          yes | sdkmanager --licenses
 
       - name: Install SDK Packages
         run: |
@@ -51,3 +53,4 @@ jobs:
           name: A_M_OS-APK
           path: app/build/outputs/apk/debug/*.apk
           if-no-files-found: error
+
